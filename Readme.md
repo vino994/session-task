@@ -10,13 +10,3 @@ Example: `"Hello"` is text (`string` type), while `123` is numeric (`number` typ
 
 ---
 
-## 2. Primitive Data Types
-Primitives are **immutable values** stored directly in memory.  
-JavaScript has **7 primitive types**:
-
-### 🟢 a) `undefined`
-Represents a variable that has been declared but not assigned a value.
-```js
-let a;
-console.log(a);          // undefined
-console.log(typeof a);   // "undefined"
