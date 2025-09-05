@@ -1,0 +1,173 @@
+Data Type:
+
+A data type defines the kind of data a variable can hold and how the JavaScript engine treats it in memory.
+
+Example: "Hello" is text (string type), while 123 is numeric (number type).
+
+Data types are important because they determine operations you can perform (you can add numbers, but you can’t multiply strings directly).
+
+👉 In JavaScript, there are two main categories of data types:
+
+Primitive Data Types (simple, immutable values)
+
+Non-Primitive (Reference) Data Types (complex structures like objects, arrays, functions)
+
+-----------------///-----------------///----------
+1. Primitive Data Types
+
+Primitives are single, immutable values stored directly in memory.
+
+There are 7 primitive data types:
+
+(a) undefined
+
+Default value of a declared but unassigned variable.
+
+Represents “not defined yet”.
+
+let a;
+console.log(a);          // undefined
+console.log(typeof a);   // "undefined"
+
+(b) null
+
+Represents “empty” or “no value”.
+
+Special object type (quirk: typeof null === "object").
+
+let b = null;
+console.log(b);          // null
+console.log(typeof b);   // "object" (historic bug)
+
+(c) boolean
+
+Logical values: true or false.
+
+Used in decision making (if, loops).
+
+let isOnline = true;
+let isComplete = false;
+console.log(typeof isOnline); // "boolean"
+
+
+(d) number
+
+Represents integers and floating-point numbers.
+
+Also includes special values: Infinity, -Infinity, NaN (Not a Number).
+
+let num = 42;
+let pi = 3.14;
+let infinity = 1 / 0;   // Infinity
+let notNumber = "abc" / 2; // NaN
+
+console.log(typeof num); // "number"
+
+(e) bigint
+
+For very large integers beyond Number.MAX_SAFE_INTEGER (2^53 − 1).
+
+Written with an n at the end.
+
+let big = 123456789012345678901234567890n;
+console.log(typeof big);  // "bigint"
+
+console.log(10n + 20n);   // 30n
+
+
+(f) string
+
+Sequence of characters enclosed in ' ', " ", or ` ` (template literals).
+
+Immutable (cannot change individual characters).
+
+let name = "Asha";
+let sentence = `Hello, ${name}!`;
+
+console.log(typeof name);  // "string"
+console.log(sentence);     // "Hello, Asha!"
+
+
+(g) symbol
+
+Introduced in ES6.
+
+Used as unique identifiers for object properties.
+
+Even if symbols have the same description, they are unique.
+
+let sym1 = Symbol("id");
+let sym2 = Symbol("id");
+
+console.log(sym1 === sym2); // false (unique)
+
+let user = { [sym1]: "secret" };
+console.log(user[sym1]); // "secret"
+
+
+2. Non-Primitive (Reference) Data Types
+
+Non-primitive types are objects. They are stored by reference, not by value.
+
+(a) Object
+
+Collection of key-value pairs.
+
+let person = { name: "Ravi", age: 25 };
+console.log(person.name);   // "Ravi"
+
+(b) Array
+
+Special type of object used to store ordered collections.
+
+let numbers = [10, 20, 30];
+console.log(numbers[1]);   // 20
+
+(c) Function
+
+Functions in JS are also objects (callable objects).
+
+function greet(name) {
+  return "Hello, " + name;
+}
+console.log(greet("Meena"));  // "Hello, Meena"
+
+
+(d) Built-in Objects
+
+Date → handles dates & time.
+
+RegExp → pattern matching.
+
+Map → key-value pairs with unique keys.
+
+Set → stores unique values.
+
+let today = new Date();
+console.log(today);   // current date & time
+
+let re = /abc/;
+console.log(re.test("123abc456")); // true
+
+let map = new Map();
+map.set("a", 1);
+console.log(map.get("a")); // 1
+
+let set = new Set([1, 2, 2, 3]);
+console.log(set.size); // 3
+
+
+| Category          | Data Type   | Example                        |
+| ----------------- | ----------- | ------------------------------ |
+| **Primitive**     | `undefined` | `let x;` → `undefined`         |
+|                   | `null`      | `let y = null;`                |
+|                   | `boolean`   | `true`, `false`                |
+|                   | `number`    | `42`, `3.14`, `NaN`            |
+|                   | `bigint`    | `1234567890123456789n`         |
+|                   | `string`    | `"hello"`, `'abc'`, `` `hi` `` |
+|                   | `symbol`    | `Symbol("id")`                 |
+| **Non-Primitive** | `Object`    | `{ name: "Ravi" }`             |
+|                   | `Array`     | `[1, 2, 3]`                    |
+|                   | `Function`  | `function() {}`                |
+|                   | Others      | `Date`, `RegExp`, `Map`, `Set` |
+
